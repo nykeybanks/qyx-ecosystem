@@ -1,6 +1,6 @@
 :root,
 .review-card {
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-ui);
   color: var(--text);
   background: var(--canvas);
   --ink: var(--text);
@@ -141,7 +141,7 @@ h2 {
   text-wrap: balance;
 }
 h1 {
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-ui);
 }
 h1 span {
   font-family: inherit !important;
@@ -154,7 +154,7 @@ h1 span {
 .universe-caption,
 .results-line,
 .edition-number {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-ui);
 }
 .eyebrow {
   color: var(--text);
@@ -376,9 +376,9 @@ button,
   object-fit: contain;
 }
 .product-emblem .unresolved-brand {
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-ui);
   font-size: 18px;
-  font-weight: 400;
+  font-weight: 600;
 }
 .art-label {
   color: var(--text);
@@ -517,7 +517,7 @@ dialog::backdrop {
   padding: 24px;
 }
 #appearance-title {
-  font-family: Orbitron, Inter, sans-serif;
+  font-family: var(--font-ui);
   font-size: clamp(18px, 3vw, 26px);
 }
 .appearance-intro {
@@ -624,7 +624,7 @@ dialog::backdrop {
   margin: auto;
 }
 .review-view h1 {
-  font-family: Orbitron, Inter, sans-serif;
+  font-family: var(--font-ui);
   font-size: 28px;
   margin-bottom: 20px;
 }

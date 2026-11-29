@@ -31,6 +31,80 @@ await page.evaluate(() => document.fonts.ready);
 const open = async () => {
   await page.locator("[data-open-appearance]").first().click();
 };
+await check(
+  "QYX webfont loads and covers all UI, dialogs and review editions",
+  async () => {
+    const family = '"QYX Trademark Display Variable"';
+    const sample = "QuantumYield QYX 0123456789 Écosystème français — œ €";
+    for (const weight of [600, 700, 800, 900]) {
+      assert.equal(
+        await page.evaluate(
+          async ({ family, sample, weight }) => {
+            const loaded = await document.fonts.load(
+              `${weight} 16px ${family}`,
+              sample,
+            );
+            return loaded.length === 1 && loaded[0].status === "loaded";
+          },
+          { family, sample, weight },
+        ),
+        true,
+        `weight ${weight}`,
+      );
+    }
+    // Check Chromium's actual glyph source, not just the computed CSS stack.
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("DOM.enable");
+    await cdp.send("CSS.enable");
+    const { root } = await cdp.send("DOM.getDocument");
+    const { nodeId } = await cdp.send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector: "h1",
+    });
+    const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+    assert.ok(
+      fonts.some(
+        (font) =>
+          font.isCustomFont &&
+          font.familyName === "QYX Trademark Display Variable" &&
+          font.glyphCount > 0,
+      ),
+    );
+    await cdp.detach();
+    const assertFamily = async () => {
+      const mismatches = await page
+        .locator("body *")
+        .evaluateAll((elements) =>
+          elements
+            .filter(
+              (e) =>
+                e.getClientRects().length &&
+                (e.matches("input,button,select,textarea") ||
+                  [...e.childNodes].some(
+                    (n) =>
+                      n.nodeType === Node.TEXT_NODE && n.textContent.trim(),
+                  )) &&
+                !getComputedStyle(e).fontFamily.startsWith(
+                  '"QYX Trademark Display Variable"',
+                ),
+            )
+            .map((e) => `${e.tagName}.${e.className}`),
+        );
+      assert.deepEqual(mismatches, []);
+    };
+    await assertFamily();
+    await page.locator('#product-grid [data-product="pay"]').click();
+    await assertFamily();
+    await page.locator("#product-dialog [data-open-appearance]").click();
+    await assertFamily();
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await page.goto(base + "/?review=design-system");
+    await page.evaluate(() => document.fonts.ready);
+    await assertFamily();
+    await page.goto(base);
+  },
+);
 await check("default 10, complete catalog, no broken images", async () => {
   assert.equal(await page.locator("html").getAttribute("data-edition"), "10");
   assert.equal(await page.locator(".product-card").count(), 19);

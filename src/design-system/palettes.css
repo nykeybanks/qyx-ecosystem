@@ -1,21 +1,14 @@
 /* Foundations → source edition palettes → semantic roles → components. */
+/* Owner-supplied QYX Trademark Display v2.000; upright weights 600–900. */
 @font-face {
-  font-family: Inter;
-  src: url("/fonts/inter-latin-400-normal.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: Orbitron;
-  src: url("/fonts/orbitron-latin-500-normal.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 500;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-family: "QYX Trademark Display Variable";
+  src: url("/fonts/QYXTrademarkDisplay-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600 900;
   font-display: swap;
 }
 :root {
+  --font-ui: "QYX Trademark Display Variable", system-ui, sans-serif;
   --canvas: #090b0c;
   --surface: #17191b;
   --text: #f5f4f0;
