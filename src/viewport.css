@@ -92,10 +92,11 @@ kbd {
 }
 .hero {
   max-width: none;
-  min-height: calc(100svh - var(--header-height) - var(--navigation-space));
+  min-height: calc(100svh - var(--header-height));
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
-  padding: clamp(24px, 4vh, 64px) var(--page-gutter) 24px;
+  padding: clamp(24px, 4vh, 64px) var(--page-gutter)
+    calc(var(--navigation-space) + 24px);
   overflow: clip;
   isolation: isolate;
 }
@@ -282,7 +283,7 @@ kbd {
   background: var(--hover);
 }
 .section-shell {
-  scroll-margin-top: calc(var(--header-height) + 16px);
+  scroll-margin-top: 16px;
 }
 .section-shell:focus:not(:focus-visible),
 .hero:focus:not(:focus-visible) {
@@ -412,8 +413,8 @@ kbd {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
     gap: 16px;
-    min-height: calc(100svh - var(--header-height) - var(--navigation-space));
-    padding: 24px var(--page-gutter) 20px;
+    min-height: calc(100svh - var(--header-height));
+    padding: 24px var(--page-gutter) calc(var(--navigation-space) + 20px);
   }
   .hero-copy {
     text-align: left;
@@ -587,4 +588,28 @@ kbd {
     background: Highlight;
     color: HighlightText;
   }
+}
+
+.ui-arrow {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.star {
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  rotate: 45deg;
+}
+
+.destination > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }

@@ -29,7 +29,7 @@ await check(
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator("#family-total").textContent(), "19");
     assert.equal(await page.locator("#project-total").textContent(), "63");
-    const box = await page.locator(".hero").boundingBox();
+    const box = await page.locator(".hero-index").boundingBox();
     assert.ok(box.y + box.height <= 768 - 80, JSON.stringify(box));
     assert.equal(
       await page
@@ -115,7 +115,7 @@ await check(
       await page.goto(base);
       if (width === 390) {
         await page.screenshot({ path: output + "/mobile-10.png" });
-        const hero = await page.locator(".hero").boundingBox();
+        const hero = await page.locator(".hero-index").boundingBox();
         assert.ok(
           hero.y + hero.height <= height - 70,
           `mobile composition ${JSON.stringify(hero)}`,
