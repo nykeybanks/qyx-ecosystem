@@ -1,5 +1,7 @@
 import "./style.css";
+import { initViewport } from "./viewport.js";
 import "./design-system/tokens.css";
+import "./viewport.css";
 import { initAppearance } from "./design-system/appearance.js";
 import { brandArt } from "./design-system/brand.js";
 import { products, categories, filterProducts } from "./catalog.js";
@@ -37,7 +39,7 @@ function renderGrid() {
   $("#product-grid").innerHTML = filtered
     .map(
       (p, i) =>
-        `<article class="product-card" style="animation-delay:${Math.min(i * 35, 250)}ms"><button class="card-button" data-product="${p.id}" aria-label="Explore ${escape(displayTitle(p.title))}">${art(p)}<div class="card-copy"><div class="card-category"><span>${escape(p.category)}</span><span>QYX</span></div><h3>${escape(displayTitle(p.title))}</h3><p>${escape(p.tagline)}</p><div class="card-more"><span>Discover ${p.projects.length > 1 ? `${p.projects.length} projects` : "the project"}</span><span aria-hidden="true">↗</span></div></div></button></article>`,
+        `<article class="product-card" style="animation-delay:${Math.min(i * 35, 250)}ms"><button class="card-button" data-product="${p.id}" aria-label="Explore ${escape(displayTitle(p.title))}">${art(p)}<div class="card-copy"><div class="card-category"><span>${escape(p.category)}</span><span>QYX</span></div><h3>${escape(displayTitle(p.title))}</h3><p>${escape(p.tagline)}</p><div class="card-more"><span>Discover ${p.projects.length > 1 ? `${p.projects.length} projects` : "the project"}</span><span aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></div></div></button></article>`,
     )
     .join("");
   $("#empty-state").hidden = filtered.length !== 0;
@@ -79,7 +81,7 @@ function dialogItems() {
 function renderDialog(product) {
   currentProduct = product;
   $("#dialog-content").innerHTML =
-    `${art(product, "dialog-art")}<p class="dialog-category">${escape(product.category)}</p><h2 id="dialog-title">${escape(displayTitle(product.title))}</h2><p class="dialog-description">${escape(product.description)}</p><h3 class="destination-heading">${product.projects.length > 1 ? "Projects & editions" : "Project destination"}</h3><div class="destination-list">${product.projects.map((p, i) => `<div class="destination"><span>${escape(p.name)}<small>${i === 0 ? "Featured project" : "Related edition / project variant"}</small></span>${p.url ? `<a href="${escape(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(p.name)} in a new tab">Open ↗</a>` : '<span class="no-destination">No production URL in snapshot</span>'}</div>`).join("")}</div><p class="dialog-caveat">External projects open in a new tab and may require access. Interfaces, prototypes, and concepts are not guarantees of a live service. This explorer does not connect wallets, move funds, or share a login across products.</p>`;
+    `${art(product, "dialog-art")}<p class="dialog-category">${escape(product.category)}</p><h2 id="dialog-title">${escape(displayTitle(product.title))}</h2><p class="dialog-description">${escape(product.description)}</p><h3 class="destination-heading">${product.projects.length > 1 ? "Projects & editions" : "Project destination"}</h3><div class="destination-list">${product.projects.map((p, i) => `<div class="destination"><span>${escape(p.name)}<small>${i === 0 ? "Featured project" : "Related edition / project variant"}</small></span>${p.url ? `<a href="${escape(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(p.name)} in a new tab">Open <svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>` : '<span class="no-destination">No production URL in snapshot</span>'}</div>`).join("")}</div><p class="dialog-caveat">External projects open in a new tab and may require access. Interfaces, prototypes, and concepts are not guarantees of a live service. This explorer does not connect wallets, move funds, or share a login across products.</p>`;
   const items = dialogItems();
   $("#dialog-position").textContent =
     `${items.findIndex((p) => p.id === product.id) + 1} / ${items.length}`;
@@ -169,7 +171,7 @@ function showStory(index, focus = false) {
 
   $("#story-panel").setAttribute("aria-labelledby", `tab-${storyIndex}`);
   $("#story-panel").innerHTML =
-    `<div class="story-copy"><p class="eyebrow">${story.category}</p><h3>${story.title}</h3><p>${story.description}</p><button class="button primary" data-product="${story.id}">Explore ${displayTitle(products.find((p) => p.id === story.id).title)} <span aria-hidden="true">↗</span></button></div><div class="story-visual">${story.visual}</div>`;
+    `<div class="story-copy"><p class="eyebrow">${story.category}</p><h3>${story.title}</h3><p>${story.description}</p><button class="button primary" data-product="${story.id}">Explore ${displayTitle(products.find((p) => p.id === story.id).title)} <span aria-hidden="true"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></button></div><div class="story-visual">${story.visual}</div>`;
   document.querySelectorAll("[role=tab]").forEach((tab, index) => {
     tab.setAttribute("aria-selected", String(index === storyIndex));
     tab.tabIndex = index === storyIndex ? 0 : -1;
@@ -212,8 +214,8 @@ function setMotion(paused) {
   $("#motion-toggle").innerHTML = motionPreference.matches
     ? "Motion reduced by OS"
     : paused
-      ? 'Resume motion <span aria-hidden="true">▷</span>'
-      : 'Pause motion <span aria-hidden="true">Ⅱ</span>';
+      ? "Resume motion"
+      : "Pause motion";
 }
 setMotion(motionPreference.matches || manualMotion === true);
 $("#motion-toggle").addEventListener("click", () => {
@@ -297,3 +299,5 @@ renderGrid();
 showStory(0);
 readHash();
 initAppearance();
+
+initViewport(products);
