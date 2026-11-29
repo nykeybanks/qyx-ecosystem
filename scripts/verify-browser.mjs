@@ -97,6 +97,9 @@ await check(
     await assertFamily();
     await page.locator("#product-dialog [data-open-appearance]").click();
     await assertFamily();
+    assert.equal(await page.locator(".edition-name").evaluateAll((names) =>
+      names.every((name) => name.getBoundingClientRect().width > 100)), true,
+      "edition names need a full-width row with the wide QYX font");
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
     await page.goto(base + "/?review=design-system");
