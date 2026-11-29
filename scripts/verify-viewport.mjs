@@ -37,6 +37,17 @@ await check(
         .getAttribute("href"),
       "#overview",
     );
+    assert.equal(
+      await page.locator(".section-navigation a > span").evaluateAll((spans) =>
+        spans.every((span) => {
+          const range = document.createRange();
+          range.selectNodeContents(span);
+          return range.getClientRects().length === 1;
+        }),
+      ),
+      true,
+      "desktop section labels and numbers must not split across lines",
+    );
     await page.screenshot({ path: output + "/desktop-10.png" });
     await page.locator('.section-navigation a[href="#ecosystem"]').click();
     await page.waitForFunction(
