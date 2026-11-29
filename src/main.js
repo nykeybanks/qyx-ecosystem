@@ -1,5 +1,7 @@
 import "./style.css";
+import { initViewport } from "./viewport.js";
 import "./design-system/tokens.css";
+import "./viewport.css";
 import { initAppearance } from "./design-system/appearance.js";
 import { brandArt } from "./design-system/brand.js";
 import { products, categories, filterProducts } from "./catalog.js";
@@ -297,3 +299,5 @@ renderGrid();
 showStory(0);
 readHash();
 initAppearance();
+
+initViewport(products);
