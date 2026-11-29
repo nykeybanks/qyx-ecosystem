@@ -87,6 +87,19 @@ await check(
         );
       const dock = await page.locator(".section-navigation").boundingBox();
       assert.ok(dock.x >= 0 && dock.x + dock.width <= width, `dock ${width}`);
+      assert.equal(
+        await page
+          .locator(".sat-vault .sat-icon,.sat-social .sat-icon")
+          .evaluateAll((es) =>
+            es.every(
+              (e) =>
+                e.scrollHeight <= e.clientHeight &&
+                e.scrollWidth <= e.clientWidth,
+            ),
+          ),
+        true,
+        `numeric label overflow ${width}`,
+      );
       const boxes = await page.locator(".satellite").evaluateAll((es) =>
         es.map((e) => {
           const b = e.getBoundingClientRect();

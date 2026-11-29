@@ -613,3 +613,10 @@ kbd {
   align-items: center;
   gap: 6px;
 }
+/* Numeric placeholders are ordinary labels, never wrapped pseudo-emblems. */
+.sat-icon {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
