@@ -65,7 +65,9 @@ export function initViewport(products) {
   function focusSearch() {
     // Never steal focus from a native modal or interfere with its focus trap.
     if (document.querySelector("dialog[open]")) return;
-    document.querySelector("#ecosystem").scrollIntoView({ block: "start" });
+    // Center the input itself; scrolling only its section can leave it offscreen
+    // in a short landscape viewport while preventScroll focus preserves that state.
+    search.scrollIntoView({ block: "center" });
     search.focus({ preventScroll: true });
     document.querySelector("#main-nav").classList.remove("open");
     document
