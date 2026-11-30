@@ -2,6 +2,15 @@ import { products, categories, filterProducts } from "./catalog.js";
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
+function icon(name = "arrow") {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.classList.add("icon");
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", `#icon-${name}`);
+  svg.append(use);
+  return svg;
+}
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 let paused = false;
 try {
@@ -38,6 +47,7 @@ let scrollFrame;
 function updateScroll() {
   cancelAnimationFrame(scrollFrame);
   scrollFrame = requestAnimationFrame(() => {
+    $(".header").classList.toggle("is-scrolled", scrollY > 40);
     const offset =
       paused || motionPreference.matches
         ? 0
@@ -48,6 +58,24 @@ function updateScroll() {
 addEventListener("scroll", updateScroll, { passive: true });
 motionPreference.addEventListener("change", updateScroll);
 $("#motion").addEventListener("click", updateScroll);
+updateScroll();
+const sectionLinks = all(".desktop-nav a");
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      sectionLinks.forEach((link) => {
+        if (link.hash === `#${entry.target.id}`)
+          link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+  },
+  { rootMargin: "-15% 0px -65% 0px", threshold: 0 },
+);
+all("#home, #vision, #technology, #north-america, #ecosystem").forEach(
+  (section) => sectionObserver.observe(section),
+);
 let pointerFrame;
 $(".hero").addEventListener("pointermove", (event) => {
   if (paused || motionPreference.matches || event.pointerType !== "mouse")
@@ -98,8 +126,11 @@ all("[data-close]").forEach((button) =>
 $("#menu").addEventListener("click", () => openDialog($("#navigation")));
 all("#navigation a").forEach((link) =>
   link.addEventListener("click", () => {
-    // Native anchor navigation follows close/focus restoration.
+    const target = document.querySelector(link.hash);
+    dialogOpeners.delete($("#navigation"));
     $("#navigation").close();
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
   }),
 );
 $('a[href="#disclosures"]').addEventListener("click", (event) => {
@@ -165,8 +196,10 @@ function setDiscipline(index, focus = false) {
   $("#tech-kicker").textContent = item.kicker;
   $("#tech-title").textContent = item.title;
   $("#tech-description").textContent = item.description;
-  $("#tech-explore").textContent =
-    `Explore ${products.find((p) => p.id === item.product).title} ↗`;
+  $("#tech-explore").replaceChildren(
+    `Explore ${products.find((p) => p.id === item.product).title} `,
+    icon(),
+  );
   $(".tech-visual").style.background = [
     "radial-gradient(ellipse at 50% 30%,#e3eeee,#89b0aa 55%,#487574)",
     "radial-gradient(ellipse at 50% 30%,#ece9df,#a6b4bd 55%,#596976)",
@@ -240,7 +273,7 @@ function openProduct(id, opener = document.activeElement) {
         link.href = project.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = "Visit project ↗";
+        link.append("Visit project ", icon());
         link.setAttribute(
           "aria-label",
           `Visit ${project.name} (opens in a new tab)`,
@@ -283,7 +316,7 @@ function renderProducts() {
       const arrow = document.createElement("span");
       arrow.className = "arrow";
       arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
+      arrow.append(icon());
       button.append(category, title, tagline, arrow);
       button.addEventListener("click", () => openProduct(product.id, button));
       return button;
@@ -308,3 +341,15 @@ function renderProducts() {
 $("#search").addEventListener("input", renderProducts);
 $("#category").addEventListener("change", renderProducts);
 renderProducts();
+
+// Featured entry points use the same catalog and modal as the full directory.
+all("[data-featured]").forEach((button) =>
+  button.addEventListener("click", () =>
+    openProduct(button.dataset.featured, button),
+  ),
+);
+$("#family-count").textContent = products.length;
+$("#entry-count").textContent = products.reduce(
+  (count, product) => count + product.projects.length,
+  0,
+);

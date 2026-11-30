@@ -37,3 +37,12 @@ test("page explicitly distinguishes regional vision from deployed coverage", () 
   assert.match(text, /do not represent offices, customers/);
   assert.match(text, /No wallet, trading or payment operations/);
 });
+
+test("featured entries resolve to existing catalog families", () => {
+  const ids = [...html.matchAll(/data-featured="([^"]+)"/g)].map(
+    (match) => match[1],
+  );
+  assert.deepEqual(ids, ["qyxos", "ai", "pay"]);
+  for (const id of ids)
+    assert.ok(products.some((product) => product.id === id));
+});

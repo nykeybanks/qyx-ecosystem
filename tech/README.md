@@ -23,3 +23,7 @@ Existing owner-supplied originals copied byte-for-byte from `feat/immersive-expl
 Technology tabs support arrows/Home/End; regional selectors expose pressed state; project search and category filters combine; null URLs show no launch action. Native modals support Escape, focus restoration and backdrop dismissal. Motion pause is stored when possible, OS reduction always wins, background tabs pause animations, and motion is decorative only. Content is never opacity-hidden by reveal effects.
 
 Project deployment: `quantumyield-tech`, with this directory as the project root. Static Vercel configuration is included; the root application's files/configuration are unchanged. Publish through review and preserve this directory-root mapping for future deployments.
+
+## Homepage refinement
+
+The homepage adds a persistent opaque-on-scroll header with active-section markers, dual hero entry points, catalog-derived family/entry counts, three featured project-family dialogs and a rounded directory treatment. Shared SVG symbols replace decorative font glyphs in controls. Featured buttons use the same catalog and project modal as the directory; closing the modal restores the invoking button. Expanded-navigation links transfer keyboard focus to the destination section. Original brand assets, catalog destinations, editorial disclaimers and no-JavaScript readability are retained.
