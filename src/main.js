@@ -1,3 +1,4 @@
+import { initTutorial } from "./tutorial.js";
 import "./style.css";
 import { initViewport } from "./viewport.js";
 import "./design-system/tokens.css";
@@ -301,3 +302,5 @@ readHash();
 initAppearance();
 
 initViewport(products);
+
+initTutorial();

@@ -383,6 +383,7 @@
           height="33"
       /></a>
       <p>A connected universe of possibility.</p>
+      <button id="tutorial-replay" class="text-link">Quick tour</button>
       <button data-open-appearance class="text-link">Visual editions</button
       ><a href="?review=design-system">Design-system review</a>
       <a href="#ecosystem">Explore all projects ↑</a>
@@ -412,6 +413,68 @@
         ><span>Start here</span></a
       >
     </nav>
+    <aside
+      id="tutorial-prompt"
+      class="tutorial-prompt"
+      aria-labelledby="tutorial-invitation-title"
+      hidden
+    >
+      <img data-brand="q-emblem" src="/brand/qyx/q-emblem-white.png" alt="" />
+      <div class="tutorial-invitation">
+        <h2 id="tutorial-invitation-title">There’s more room to explore.</h2>
+        <p>
+          Try fullscreen and discover the explorer in a quick, three-step tour.
+        </p>
+      </div>
+      <div class="tutorial-actions">
+        <button id="tutorial-start" class="tutorial-primary">
+          Start fullscreen tour</button
+        ><button id="tutorial-windowed">Stay windowed</button
+        ><button id="tutorial-dismiss" aria-label="Dismiss tutorial invitation">
+          ×
+        </button>
+      </div>
+    </aside>
+    <dialog
+      id="tutorial-dialog"
+      aria-labelledby="tutorial-title"
+      aria-describedby="tutorial-description"
+    >
+      <div class="tutorial-top">
+        <img
+          data-brand="quantumyield"
+          src="/brand/qyx/quantumyield-white.png"
+          alt="QuantumYield"
+        /><button
+          id="tutorial-close"
+          class="icon-button"
+          aria-label="Close quick tour"
+        >
+          ×
+        </button>
+      </div>
+      <div class="tutorial-stage">
+        <div id="tutorial-number" aria-hidden="true">01</div>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="tutorial-progress">Step 1 of 3</p>
+          <h2 id="tutorial-title">Your ecosystem, without distractions.</h2>
+          <p id="tutorial-description"></p>
+        </div>
+      </div>
+      <p id="tutorial-hint"></p>
+      <ol class="tutorial-progress" aria-label="Tour progress">
+        <li data-tutorial-step aria-label="Step 1"></li>
+        <li data-tutorial-step aria-label="Step 2"></li>
+        <li data-tutorial-step aria-label="Step 3"></li>
+      </ol>
+      <div class="tutorial-controls">
+        <button id="tutorial-previous">Previous</button
+        ><button id="tutorial-fullscreen" aria-pressed="false">
+          Enter fullscreen</button
+        ><button id="tutorial-next" class="tutorial-primary">Next</button>
+      </div>
+      <p id="tutorial-fullscreen-status" role="status"></p>
+    </dialog>
     <p id="viewport-status" role="status"></p>
     <dialog id="product-dialog" aria-labelledby="dialog-title">
       <div class="dialog-top">
