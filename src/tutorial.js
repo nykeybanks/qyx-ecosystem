@@ -38,6 +38,7 @@ export function initTutorial() {
   let ownedFullscreen = false;
   let starting = false;
   let invitationReady = false;
+  let restacking = false;
   try {
     dismissed = localStorage.getItem(KEY) === "dismissed";
   } catch {}
@@ -96,6 +97,12 @@ export function initTutorial() {
         await document.exitFullscreen();
         return;
       }
+      // Fullscreen promotes the root above an already-open modal in the top
+      // layer. Reopen the modal above that root so the guide stays visible.
+      restacking = true;
+      dialog.close();
+      dialog.showModal();
+      document.querySelector("#tutorial-close").focus({ preventScroll: true });
       ownedFullscreen = true;
       status.textContent = "Fullscreen is on. You can leave it at any time.";
     } catch {
@@ -157,6 +164,10 @@ export function initTutorial() {
     } else await requestFullscreen();
   });
   dialog.addEventListener("close", async () => {
+    if (restacking && dialog.open) {
+      restacking = false;
+      return;
+    }
     // Only release fullscreen entered by this guide, not an existing user session.
     if (ownedFullscreen && document.fullscreenElement === root) {
       try {

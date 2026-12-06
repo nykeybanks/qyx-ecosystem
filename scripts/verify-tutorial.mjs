@@ -84,11 +84,35 @@ await test("opt-in fullscreen, owned cleanup and existing fullscreen preserved",
   await p.locator("#tutorial-prompt").waitFor({ state: "visible" });
   await p.locator("#tutorial-start").click();
   await p.waitForFunction(() => !!document.fullscreenElement);
+  await p.waitForTimeout(100);
+  if (await p.locator("#tutorial-dialog").isVisible())
+    assert.equal(
+      await p.locator("#tutorial-next").evaluate((e) => {
+        const r = e.getBoundingClientRect();
+        return e.contains(
+          document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2),
+        );
+      }),
+      true,
+      "Tutorial must render above fullscreen root",
+    );
   assert.equal(await p.locator("#tutorial-dialog").isVisible(), true);
   await p.locator("#tutorial-close").click();
   await p.waitForFunction(() => !document.fullscreenElement);
   await p.locator("#fullscreen-toggle").click();
   await p.waitForFunction(() => !!document.fullscreenElement);
+  await p.waitForTimeout(100);
+  if (await p.locator("#tutorial-dialog").isVisible())
+    assert.equal(
+      await p.locator("#tutorial-next").evaluate((e) => {
+        const r = e.getBoundingClientRect();
+        return e.contains(
+          document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2),
+        );
+      }),
+      true,
+      "Tutorial must render above fullscreen root",
+    );
   await p.locator("#tutorial-replay").click();
   await p.locator("#tutorial-close").click();
   assert.equal(await p.evaluate(() => !!document.fullscreenElement), true);
