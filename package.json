@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "node --test",
     "test:browser": "node scripts/verify-browser.mjs",
-    "test:viewport": "node scripts/verify-viewport.mjs && node scripts/verify-viewport-policy.mjs"
+    "test:viewport": "node scripts/verify-viewport.mjs && node scripts/verify-viewport-policy.mjs",
+    "test:tutorial": "node scripts/verify-tutorial.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
