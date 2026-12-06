@@ -107,7 +107,7 @@ export function initAppearance() {
       source = button;
       sync();
       dialog.showModal();
-      choices.querySelector("input:checked").focus({ preventScroll: true });
+      choices.querySelector("input:checked").focus();
     }),
   );
   document
